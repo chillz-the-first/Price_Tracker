@@ -1,6 +1,10 @@
 from bs4 import BeautifulSoup
 import requests
 
+HEADERS = {'User-Agent': 'CCBot/2.0',
+           'Accept-Language': 'en-US,en;q=0.5',
+}
+
 def get_prices():
     product_urls = ["https://appbrewery.github.io/instant_pot/"]
     preferred_prices = [100]
@@ -9,7 +13,7 @@ def get_prices():
 
     for i in range(len(product_urls)):
         try:
-            response = requests.get(product_urls[i])
+            response = requests.get(product_urls[i], headers=HEADERS)
             response.raise_for_status()
         except requests.RequestException as e:
             print(f"Failed to get price data: {e}")
