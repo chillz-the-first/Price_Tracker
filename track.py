@@ -31,7 +31,7 @@ def get_prices():
             "product_title": product_title,
             "price": price,
             "url": product_urls[i],
-            "preferred_prices": preferred_prices[i],
+            "preferred_price": preferred_prices[i],
         })
 
     return prices
